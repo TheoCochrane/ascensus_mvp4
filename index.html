@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ascensus | Premium Performance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+
+    <!-- ========================================== -->
+    <!-- 1. THE ONBOARDING FLOW                     -->
+    <!-- ========================================== -->
+    <div id="onboarding-flow" class="screen">
+        
+        <div id="step-1" class="onboard-step">
+            <div style="text-align: center; margin-bottom: 40px;"><span class="text-gold" style="font-size: 13px;">ASCENSUS</span></div>
+            <h2>Step 1 / 5</h2>
+            <h1>Identity & Vitals</h1>
+            <p class="subtitle">Establishing baseline metrics.</p>
+            <label>What is your name?</label>
+            <input type="text" class="input-field" value="Tyler" placeholder="Enter name">
+            <label>Current Weight & Height</label>
+            <div class="flex" style="gap: 12px;">
+                <input type="text" class="input-field" value="85kg" placeholder="Weight">
+                <input type="text" class="input-field" value="188cm" placeholder="Height">
+            </div>
+            <label>Maintenance Calories</label>
+            <select class="input-field">
+                <option>Calculate based on activity</option>
+                <option>I know my exact kcal</option>
+            </select>
+            <button class="btn-primary" onclick="nextStep(2)">Continue</button>
+        </div>
+
+        <div id="step-2" class="onboard-step hidden">
+            <div style="text-align: center; margin-bottom: 40px;"><span class="text-gold" style="font-size: 13px;">ASCENSUS</span></div>
+            <h2>Step 2 / 5</h2>
+            <h1>Athletic Identity</h1>
+            <p class="subtitle">Mapping glycogen & CNS demands.</p>
+            <label>Primary Sport / Discipline</label>
+            <!-- THIS DROPDOWN CONTROLS WHICH DASHBOARD REVEALS -->
+            <select id="sport-select" class="input-field">
+                <option value="football">Football (Soccer)</option>
+                <option value="basketball">Basketball</option>
+                <option value="rugby">Rugby / American Football</option>
+                <option value="racket">Racket Sports (Tennis / Squash)</option>
+            </select>
+            <label>Primary Goals (Select 2)</label>
+            <div class="tag-grid">
+                <div class="tag active">Get Faster / Explosive</div>
+                <div class="tag active">Build Lean Muscle</div>
+                <div class="tag">Lose Body Fat</div>
+                <div class="tag">Injury Prevention</div>
+            </div>
+            <button class="btn-primary" onclick="nextStep(3)">Continue</button>
+        </div>
+
+        <div id="step-3" class="onboard-step hidden">
+            <div style="text-align: center; margin-bottom: 40px;"><span class="text-gold" style="font-size: 13px;">ASCENSUS</span></div>
+            <h2>Step 3 / 5</h2>
+            <h1>Strength Baselines</h1>
+            <p class="subtitle">The Performance Engine (1RM).</p>
+            <label>Bench Press</label>
+            <input type="text" class="input-field" value="100kg" placeholder="1RM">
+            <label>Barbell Back Squat</label>
+            <input type="text" class="input-field" value="140kg" placeholder="1RM">
+            <label>Deadlift</label>
+            <input type="text" class="input-field" value="180kg" placeholder="1RM">
+            <button class="btn-primary" onclick="nextStep(4)">Continue</button>
+        </div>
+
+        <div id="step-4" class="onboard-step hidden">
+            <div style="text-align: center; margin-bottom: 40px;"><span class="text-gold" style="font-size: 13px;">ASCENSUS</span></div>
+            <h2>Step 4 / 5</h2>
+            <h1>Nutritional Architecture</h1>
+            <p class="subtitle">Filtering industrial ingredients.</p>
+            <label>Nutritional Framework</label>
+            <select class="input-field">
+                <option>Animal-Based (Meat, dairy, fruit, honey)</option>
+                <option>Ancestral / Nose-to-Tail</option>
+                <option>Strict Keto / Carnivore</option>
+            </select>
+            <div class="toggle-row">
+                <div>
+                    <div style="font-weight: 600; font-size: 14px; color: #fff;">Catholic Friday Abstinence?</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Auto-triggers seafood substitutions.</div>
+                </div>
+                <input type="checkbox" checked class="toggle-switch">
+            </div>
+            <label>Relationship with Breakfast</label>
+            <select class="input-field">
+                <option>I skip breakfast (IF)</option>
+                <option>Light morning meal</option>
+            </select>
+            <button class="btn-primary" onclick="nextStep(5)">Continue</button>
+        </div>
+
+        <div id="step-5" class="onboard-step hidden">
+            <div style="text-align: center; margin-bottom: 40px;"><span class="text-gold" style="font-size: 13px;">ASCENSUS</span></div>
+            <h2>Step 5 / 5</h2>
+            <h1>Lifestyle Protocols</h1>
+            <p class="subtitle">Recovery & biohacking extras.</p>
+            <label>Location / Climate</label>
+            <select class="input-field">
+                <option>UK / Northern Europe (Triggers Vit D)</option>
+                <option>North America</option>
+                <option>Southern Hemisphere</option>
+            </select>
+            <div class="toggle-row" style="margin-top: 16px;">
+                <div>
+                    <div style="font-weight: 600; font-size: 14px; color: #fff;">Filter drinking water?</div>
+                </div>
+                <input type="checkbox" checked class="toggle-switch">
+            </div>
+            <label>Nagging Injuries / Tight Spots</label>
+            <select class="input-field">
+                <option>Thoracic / Shoulder</option>
+                <option>Hamstring</option>
+                <option>Knee</option>
+                <option>Lower Back</option>
+                <option>None</option>
+            </select>
+            <button class="btn-primary" onclick="nextStep('sync')">Finalize Architecture</button>
+        </div>
+
+        <div id="step-sync" class="onboard-step hidden" style="margin-top: 40px;">
+            <div class="sync-box">
+                <h3 style="font-size: 18px; margin-bottom: 8px;">⚡ AUTOMATE LIFE ARCHITECTURE</h3>
+                <p style="color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">Connect your calendar to automatically anchor your fueling and training around your professional life.</p>
+                <ul style="font-size: 12px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px; padding-left: 16px;">
+                    <li>✓ Automatically maps pitch matches & team schedules</li>
+                    <li>✓ Detects travel windows and business meetings</li>
+                    <li>✓ Dynamically nudges workout blocks into open gaps</li>
+                </ul>
+                <button class="btn-primary" id="btn-sync" style="background: #ffffff; color: #000; margin-top: 0;">G Connect Google Calendar</button>
+                <div id="sync-console" class="sync-console"></div>
+            </div>
+            <button class="btn-primary btn-gold hidden" id="btn-enter-app">Initialize Ascensus</button>
+        </div>
+    </div>
+    <!-- END OF ONBOARDING FLOW -->
+
+<!-- ========================================== -->
+    <!-- 2. MAIN APP DASHBOARD & FOOTBALL           -->
+    <!-- ========================================== -->
+    <div id="screen-main" class="hidden" style="min-height: 100vh; position: relative;">
+        
+        <!-- GLOBAL APP HEADER -->
+        <div class="app-header">
+            <div class="text-gold" style="font-size: 10px; margin-bottom: 8px;">ASCENSUS</div>
+            <h1 id="header-title">TODAY</h1>
+            <h2 id="header-subtitle">NEURAL PRIMING & PITCH AEROBIC CAPACITY</h2>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SPORT 1: FOOTBALL (SOCCER) TABS            -->
+        <!-- ========================================== -->
+        <div class="sport-wrapper" id="wrapper-football">
+            
+            <!-- FOOTBALL: TODAY TAB -->
+            <div id="tab-today-football" class="tab-content active-tab">
+                
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('football_workout')">
+                        <div class="row-time">⚡ 11:00 Suggested</div>
+                        <div class="row-title">24-Hour System Wake</div>
+                        <div class="badge badge-fast">PHYSICAL PROTOCOL</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('football_lunch')">
+                        <div class="row-time">🐟 13:30 Suggested</div>
+                        <div class="row-title">200g Tinned Sardines, Sourdough, 3 Eggs, Feta, Rocket</div>
+                        <div class="badge badge-fast">✝️ FRIDAY FAST ACTIVE</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('football_dinner')">
+                        <div class="row-time">🥔 19:30 Suggested</div>
+                        <div class="row-title">250g Wild Salmon, 400g Russet Potatoes, 150g Cabbage</div>
+                        <div class="badge badge-glycogen">🔋 MATCH DAY -1 CARB LOAD</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTBALL: WEEKLY TAB -->
+            <div id="tab-weekly-football" class="tab-content hidden">
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">MON</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🔴 Deadlifts, Military Press, Split Squats</p>
+                    <p class="day-entry">Beef Mince, Eggs, Sourdough, Chicken Thighs, Rice...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">TUE</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟡 24-Hour Pre-Match Priming, Pitch Practice</p>
+                    <p class="day-entry">Beef Liver, Potatoes, Ribeye, Bacon, Kale...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">WED</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 1 (AWAY FIXTURE)</p>
+                    <p class="day-entry">Sourdough, Eggs, Banana, Chicken Breast, Honey...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">THU</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟢 Post-Match Core Symmetry & QL Reset</p>
+                    <p class="day-entry">Pork Belly, Broccoli, Sausages, Raw Milk...</p>
+                </div>
+                <div class="week-day active-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">FRI (TODAY)</span> <span style="color:var(--accent-yellow); font-size:10px; font-weight:bold;">IN PROGRESS</span></div>
+                    <p class="day-entry">🟡 Match Day -1 Priming (CATHOLIC FAST ACTIVE)</p>
+                    <p class="day-entry">Tinned Sardines, Wild Salmon, Potatoes, Cabbage...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">SAT</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 2 (HOME FIXTURE)</p>
+                    <p class="day-entry">Sourdough, Eggs, Wild Sea Bass, Rice, Zucchini...</p>
+                </div>
+                <div class="week-day" style="border-bottom: none;">
+                    <div class="flex space-between align-center"><span class="day-lbl">SUN</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">🟢 Ankle Proprioception & Joint Restoration</p>
+                    <p class="day-entry">Lamb Mince, Bone Broth, Kefir, Dark Chocolate...</p>
+                </div>
+            </div>
+
+            <!-- FOOTBALL: EVENTS TAB -->
+            <div id="tab-events-football" class="tab-content hidden">
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">User Rule: Events are tagged by Activity Type and Exertion Intensity.</p>
+
+                <!-- EXERTION SLIDER DEMO -->
+                <div style="background: rgba(52,199,89,0.05); border: 1px solid rgba(52,199,89,0.3); padding: 16px; border-radius: 12px; margin-bottom: 32px;">
+                    <div class="flex space-between align-center" style="margin-bottom: 8px;">
+                        <span style="font-weight: 700; color: var(--accent-green);">SAT (Interactive Demo)</span>
+                        <input type="text" class="editable-time" value="15:00-16:45" style="color: var(--accent-green); border-color: rgba(52,199,89,0.3);">
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: 12px;">⚽ 90-Min League Football Match</p>
+                    <div class="flex space-between align-center">
+                        <span style="font-size: 12px; color: var(--text-muted);">Exertion Score: <span id="exertion-val-football" style="color:#fff; font-weight:bold;">9</span>/10</span>
+                    </div>
+                    <input type="range" id="sat-slider-football" min="1" max="10" value="9" class="slider" oninput="updateExertion('football', this.value)">
+                    <p style="font-size: 10px; color: var(--text-muted); margin-top: 12px; font-style: italic;">*Slide below 8 to dynamically strip Friday's carb-load.</p>
+                </div>
+
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">MON</span><input type="text" class="editable-time" value="09:00-17:00"></div><p>💼 Work Block (Gym anchored at 11:00 AM)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">TUE</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>🧊 Contrast Therapy (Sauna / Ice Plunge)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">WED</span><input type="text" class="editable-time" value="19:30-21:15"></div><p>⚽ Away Match Kickoff</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">THU</span><input type="text" class="editable-time" value="19:00-20:00"></div><p>🌬️ Hyperbaric Chamber Block (1.3 ATA)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">FRI</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>⛪ Lifestyle Block (Mass / Confession)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">SUN</span><input type="text" class="editable-time" value="10:00-11:30"></div><p>🧘‍♂️ Parasympathetic Down-Regulation (Box Breathing)</p></div>
+            </div>
+
+            <!-- FOOTBALL: SHOPPING TAB -->
+            <div id="tab-shopping-football" class="tab-content hidden">
+                <button class="btn-primary" onclick="alert('Exporting to WhatsApp...')" style="margin-top: 0; margin-bottom: 24px; background: rgba(255,255,255,0.1); color: #fff;">📤 EXPORT PROVISIONS</button>
+                <h2 style="margin-bottom: 16px;">Automated Provisions (Football Filtered)</h2>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Beef Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Heritage Lamb Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫀 British Beef Liver (Fresh)</span><span class="shop-qty">150 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🍗 Bone-in Chicken Thighs</span><span class="shop-qty">600 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Ribeye Steak</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥓 Slow-Cooked Pork Belly</span><span class="shop-qty">300 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Seabream / Sea Bass</span><span class="shop-qty">400 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Caught Salmon</span><span class="shop-qty">500 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Tinned Sardines & Mackerel</span><span class="shop-qty">2 Cans</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥚 Pastured Eggs</span><span class="shop-qty">21 Eggs</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥛 Raw Whole Milk</span><span class="shop-qty">1.5 L</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥔 Organic Russet Potatoes</span><span id="shop-potatoes-football" class="shop-qty">1.4 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🌾 White Jasmine Rice</span><span class="shop-qty">1.0 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥖 Sourdough Bread</span><span class="shop-qty">1 Loaf</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫙 Artisanal Sauerkraut</span><span class="shop-qty">2 Jars</span></div>
+            </div>
+
+        </div> <!-- END FOOTBALL WRAPPER -->
+
+<!-- ========================================== -->
+        <!-- SPORT 2: BASKETBALL TABS                   -->
+        <!-- ========================================== -->
+        <div class="sport-wrapper hidden" id="wrapper-basketball">
+            
+            <!-- BASKETBALL: TODAY TAB -->
+            <div id="tab-today-basketball" class="tab-content active-tab">
+                
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('basketball_workout')">
+                        <div class="row-time">⚡ 11:00 Suggested</div>
+                        <div class="row-title">24-Hour Velocity & Reactivity Flash</div>
+                        <div class="badge badge-fast">PHYSICAL PROTOCOL</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('basketball_lunch')">
+                        <div class="row-time">🐟 13:30 Suggested</div>
+                        <div class="row-title">200g Tinned Salmon, Sourdough, 3 Eggs, Feta, Rocket</div>
+                        <div class="badge badge-fast">✝️ FRIDAY FAST ACTIVE</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('basketball_dinner')">
+                        <div class="row-time">🥔 19:30 Suggested</div>
+                        <div class="row-title">250g Wild Salmon, 300g Baked Russet Potatoes, 150g Cabbage</div>
+                        <div class="badge badge-glycogen">🔋 INDOOR COURT CARB LOAD</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BASKETBALL: WEEKLY TAB -->
+            <div id="tab-weekly-basketball" class="tab-content hidden">
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">MON</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🔴 Squat Jumps, Front Squats, Heavy Calf Raises</p>
+                    <p class="day-entry">Beef Mince, Eggs, Sourdough, Chicken Thighs, Potatoes...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">TUE</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟢 Low-Exertion Knee Alignment & Lateral Hip Tracking</p>
+                    <p class="day-entry">Beef Liver, Potatoes, Ribeye, Heritage Bacon...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">WED</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">⚡ GAME DAY 1 (AWAY FIXTURE)</p>
+                    <p class="day-entry">Sourdough, Eggs, Banana, Chicken Breast, Rice, Honey...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">THU</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟡 Post-Game Upper Frame Stabilization & Grip Work</p>
+                    <p class="day-entry">Pork Belly, Broccoli, Sausages, Raw Milk, Seabream...</p>
+                </div>
+                <div class="week-day active-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">FRI (TODAY)</span> <span style="color:var(--accent-yellow); font-size:10px; font-weight:bold;">IN PROGRESS</span></div>
+                    <p class="day-entry">🟡 Game Day -1 Priming (CATHOLIC FAST ACTIVE)</p>
+                    <p class="day-entry">Tinned Salmon, Wild Salmon, Roasted Potatoes...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">SAT</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">⚡ GAME DAY 2 (HOME FIXTURE)</p>
+                    <p class="day-entry">Sourdough, Eggs, Wild Sea Bass, Rice, Honey, Zucchini...</p>
+                </div>
+                <div class="week-day" style="border-bottom: none;">
+                    <div class="flex space-between align-center"><span class="day-lbl">SUN</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">🟢 Complete System Reset & Autonomic Recovery</p>
+                    <p class="day-entry">Lamb Mince, Bone Broth, Mackerel, Kefir...</p>
+                </div>
+            </div>
+
+            <!-- BASKETBALL: EVENTS TAB -->
+            <div id="tab-events-basketball" class="tab-content hidden">
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">User Rule: Events are tagged by Activity Type and Exertion Intensity.</p>
+
+                <!-- EXERTION SLIDER DEMO -->
+                <div style="background: rgba(52,199,89,0.05); border: 1px solid rgba(52,199,89,0.3); padding: 16px; border-radius: 12px; margin-bottom: 32px;">
+                    <div class="flex space-between align-center" style="margin-bottom: 8px;">
+                        <span style="font-weight: 700; color: var(--accent-green);">SAT (Interactive Demo)</span>
+                        <input type="text" class="editable-time" value="15:00-16:45" style="color: var(--accent-green); border-color: rgba(52,199,89,0.3);">
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: 12px;">🏀 Indoor Court League Game</p>
+                    <div class="flex space-between align-center">
+                        <span style="font-size: 12px; color: var(--text-muted);">Exertion Score: <span id="exertion-val-basketball" style="color:#fff; font-weight:bold;">9</span>/10</span>
+                    </div>
+                    <input type="range" id="sat-slider-basketball" min="1" max="10" value="9" class="slider" oninput="updateExertion('basketball', this.value)">
+                    <p style="font-size: 10px; color: var(--text-muted); margin-top: 12px; font-style: italic;">*Slide below 8 to dynamically strip Friday's carb-load.</p>
+                </div>
+
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">MON</span><input type="text" class="editable-time" value="09:00-17:00"></div><p>💼 Work Block (Gym anchored at 11:00 AM)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">TUE</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>🧊 Contrast Therapy (Relieve knee & foot impact)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">WED</span><input type="text" class="editable-time" value="19:30-21:15"></div><p>🏀 Away Game Tip-off</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">THU</span><input type="text" class="editable-time" value="19:00-20:00"></div><p>🌬️ Hyperbaric Chamber Block (Reduce joint inflammation)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">FRI</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>⛪ Lifestyle Block (Mass / Confession)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">SUN</span><input type="text" class="editable-time" value="10:00-11:30"></div><p>🧘‍♂️ Soft Tissue Foam Rolling & Cortisol Flush</p></div>
+            </div>
+
+            <!-- BASKETBALL: SHOPPING TAB -->
+            <div id="tab-shopping-basketball" class="tab-content hidden">
+                <button class="btn-primary" onclick="alert('Exporting to WhatsApp...')" style="margin-top: 0; margin-bottom: 24px; background: rgba(255,255,255,0.1); color: #fff;">📤 EXPORT PROVISIONS</button>
+                <h2 style="margin-bottom: 16px;">Automated Provisions (Basketball Filtered)</h2>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Beef Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Heritage Lamb Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫀 British Beef Liver (Fresh)</span><span class="shop-qty">150 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🍗 Bone-in Chicken Thighs</span><span class="shop-qty">600 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Ribeye Steak</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥓 Slow-Cooked Pork Belly</span><span class="shop-qty">300 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Seabream / Sea Bass</span><span class="shop-qty">400 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Caught Salmon</span><span class="shop-qty">500 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥚 Pastured Eggs</span><span class="shop-qty">21 Eggs</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥛 Raw Whole Milk</span><span class="shop-qty">1.5 L</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥔 Organic Russet Potatoes</span><span id="shop-potatoes-basketball" class="shop-qty">1.1 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🌾 White Jasmine Rice</span><span class="shop-qty">1.0 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥖 Sourdough Bread</span><span class="shop-qty">1 Loaf</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫙 Artisanal Sauerkraut</span><span class="shop-qty">2 Jars</span></div>
+            </div>
+
+        </div> <!-- END BASKETBALL WRAPPER -->
+
+<!-- ========================================== -->
+        <!-- SPORT 3: RUGBY / AMERICAN FOOTBALL TABS    -->
+        <!-- ========================================== -->
+        <div class="sport-wrapper hidden" id="wrapper-rugby">
+            
+            <!-- RUGBY: TODAY TAB -->
+            <div id="tab-today-rugby" class="tab-content active-tab">
+                
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('rugby_workout')">
+                        <div class="row-time">✊ 11:00 Suggested</div>
+                        <div class="row-title">Grip Activation & Neck Isometrics</div>
+                        <div class="badge badge-fast">PHYSICAL PROTOCOL</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('rugby_lunch')">
+                        <div class="row-time">🐟 13:30 Suggested</div>
+                        <div class="row-title">250g Wild Salmon, Sourdough, 3 Eggs, Feta, Rocket</div>
+                        <div class="badge badge-fast">✝️ FRIDAY FAST ACTIVE</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('rugby_dinner')">
+                        <div class="row-time">🥔 19:30 Suggested</div>
+                        <div class="row-title">300g Wild Salmon, 400g Russet Potatoes, 150g Cabbage</div>
+                        <div class="badge badge-glycogen">🔋 HEAVY COLLISION CARB LOAD</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RUGBY: WEEKLY TAB -->
+            <div id="tab-weekly-rugby" class="tab-content hidden">
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">MON</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🔴 Front Squats, Bench Press, Barbell Rows, Sidesits</p>
+                    <p class="day-entry">Beef Mince, Eggs, Sourdough, Slow-Cooked Pork Belly, Rice...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">TUE</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟡 Clean Hang Pulls, Explosive Clap Press-ups</p>
+                    <p class="day-entry">Beef Liver, Potatoes, Ribeye Steak, Heritage Bacon, Kale...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">WED</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 1 (MID-WEEK CUP FIXTURE)</p>
+                    <p class="day-entry">Sourdough, Eggs, Ox Cheek, Jasmine Rice, Raw Honey...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">THU</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟢 Total CNS Decompression (Complete Bed Rest)</p>
+                    <p class="day-entry">Bone Broth, Wild Seabream, Rocket, Raw Milk, Sausages...</p>
+                </div>
+                <div class="week-day active-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">FRI (TODAY)</span> <span style="color:var(--accent-yellow); font-size:10px; font-weight:bold;">IN PROGRESS</span></div>
+                    <p class="day-entry">🟡 Match Day -1 Grip Activation & Neck Isometrics</p>
+                    <p class="day-entry">Wild Salmon Fillet, Roasted Potatoes, Buttered Cabbage...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">SAT</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 2 (LEAGUE MATCH)</p>
+                    <p class="day-entry">Sourdough, Eggs, Venison Neck, White Jasmine Rice, Honey...</p>
+                </div>
+                <div class="week-day" style="border-bottom: none;">
+                    <div class="flex space-between align-center"><span class="day-lbl">SUN</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">🟢 Post-Collision Joint Restoration & Tissue Flush</p>
+                    <p class="day-entry">Heritage Lamb Mince, Eggs, Bone Broth, Mackerel, Kefir...</p>
+                </div>
+            </div>
+
+            <!-- RUGBY: EVENTS TAB -->
+            <div id="tab-events-rugby" class="tab-content hidden">
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">User Rule: Events are tagged by Activity Type and Exertion Intensity.</p>
+
+                <!-- EXERTION SLIDER DEMO -->
+                <div style="background: rgba(52,199,89,0.05); border: 1px solid rgba(52,199,89,0.3); padding: 16px; border-radius: 12px; margin-bottom: 32px;">
+                    <div class="flex space-between align-center" style="margin-bottom: 8px;">
+                        <span style="font-weight: 700; color: var(--accent-green);">SAT (Interactive Demo)</span>
+                        <input type="text" class="editable-time" value="15:00-16:45" style="color: var(--accent-green); border-color: rgba(52,199,89,0.3);">
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: 12px;">🏉 80-Min Heavy Collision League Match</p>
+                    <div class="flex space-between align-center">
+                        <span style="font-size: 12px; color: var(--text-muted);">Exertion Score: <span id="exertion-val-rugby" style="color:#fff; font-weight:bold;">9</span>/10</span>
+                    </div>
+                    <input type="range" id="sat-slider-rugby" min="1" max="10" value="9" class="slider" oninput="updateExertion('rugby', this.value)">
+                    <p style="font-size: 10px; color: var(--text-muted); margin-top: 12px; font-style: italic;">*Slide below 8 to dynamically strip Friday's carb-load.</p>
+                </div>
+
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">MON</span><input type="text" class="editable-time" value="09:00-17:00"></div><p>💼 Work Block (Gym anchored at 11:00 AM)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">TUE</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>🧊 Contrast Therapy (Address contact inflammation)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">WED</span><input type="text" class="editable-time" value="19:30-21:15"></div><p>🏉 Away Match Kickoff</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">THU</span><input type="text" class="editable-time" value="00:00-23:59"></div><p>🛌 Full Rest Calendar Event (Manage collision fatigue)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">FRI</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>⛪ Lifestyle Block (Mass / Confession)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">SUN</span><input type="text" class="editable-time" value="10:00-11:30"></div><p>🧘‍♂️ Parasympathetic Down-Regulation (Lower cortisol)</p></div>
+            </div>
+
+            <!-- RUGBY: SHOPPING TAB -->
+            <div id="tab-shopping-rugby" class="tab-content hidden">
+                <button class="btn-primary" onclick="alert('Exporting to WhatsApp...')" style="margin-top: 0; margin-bottom: 24px; background: rgba(255,255,255,0.1); color: #fff;">📤 EXPORT PROVISIONS</button>
+                <h2 style="margin-bottom: 16px;">Automated Provisions (Collision Filtered)</h2>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Beef Mince</span><span class="shop-qty">300 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Heritage Lamb Mince</span><span class="shop-qty">550 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Slow-Cooked Ox Cheek / Venison</span><span class="shop-qty">550 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫀 British Beef Liver (Fresh)</span><span class="shop-qty">150 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Ribeye Steak</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥓 Slow-Cooked Pork Belly</span><span class="shop-qty">600 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Seabream (Fresh)</span><span class="shop-qty">200 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Caught Salmon</span><span class="shop-qty">850 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥚 Pastured Eggs</span><span class="shop-qty">24 Eggs</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥣 Concentrated Bone Broth</span><span class="shop-qty">1.2 L</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥛 Raw Whole Milk</span><span class="shop-qty">1.5 L</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥔 Organic Russet Potatoes</span><span id="shop-potatoes-rugby" class="shop-qty">1.4 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🌾 White Jasmine Rice</span><span class="shop-qty">1.3 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥖 Sourdough Bread</span><span class="shop-qty">1 Loaf</span></div>
+            </div>
+
+        </div> <!-- END RUGBY WRAPPER -->
+
+<!-- ========================================== -->
+        <!-- SPORT 4: RACKET SPORTS TABS                -->
+        <!-- ========================================== -->
+        <div class="sport-wrapper hidden" id="wrapper-racket">
+            
+            <!-- RACKET: TODAY TAB -->
+            <div id="tab-today-racket" class="tab-content active-tab">
+                
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('racket_workout')">
+                        <div class="row-time">⚡ 11:00 Suggested</div>
+                        <div class="row-title">24-Hour Core & Kinetic Chain Wake</div>
+                        <div class="badge badge-fast">PHYSICAL PROTOCOL</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('racket_lunch')">
+                        <div class="row-time">🐟 13:30 Suggested</div>
+                        <div class="row-title">200g Tinned Salmon, Sourdough, 3 Eggs, Feta, Rocket</div>
+                        <div class="badge badge-fast">✝️ FRIDAY FAST ACTIVE</div>
+                    </div>
+                </div>
+
+                <div class="timeline-row">
+                    <div class="checkbox" onclick="this.classList.toggle('checked')"></div>
+                    <div class="row-content" onclick="openHud('racket_dinner')">
+                        <div class="row-time">🥔 19:30 Suggested</div>
+                        <div class="row-title">300g Wild Salmon, 400g Russet Potatoes, 150g Cabbage</div>
+                        <div class="badge badge-glycogen">🔋 KINETIC OUTPUT CARB LOAD</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RACKET: WEEKLY TAB -->
+            <div id="tab-weekly-racket" class="tab-content hidden">
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">MON</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🔴 Side-to-Side Plyos, Wide Stance Squats, Single-Arm Presses</p>
+                    <p class="day-entry">Beef Mince, Eggs, Sourdough, Chicken Thighs, Jasmine Rice...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">TUE</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟡 24-Hour Court Shuffling, Wrist Flexion/Extension</p>
+                    <p class="day-entry">Beef Liver, Potatoes, Ribeye Steak, Heritage Bacon, Kale...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">WED</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 1 (MID-WEEK SINGLES)</p>
+                    <p class="day-entry">Sourdough, Eggs, Banana, Wild Sea Bass, Rice, Raw Honey...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">THU</span> <span class="badge badge-fast">100% Completed</span></div>
+                    <p class="day-entry">🟢 Asymmetric Decompression, Roman Chairs, Ankle Eversion</p>
+                    <p class="day-entry">Pork Belly, Broccoli, Sausages, Raw Milk, Wild Seabream...</p>
+                </div>
+                <div class="week-day active-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">FRI (TODAY)</span> <span style="color:var(--accent-yellow); font-size:10px; font-weight:bold;">IN PROGRESS</span></div>
+                    <p class="day-entry">🟡 Match Day -1 Rotational Torso Priming</p>
+                    <p class="day-entry">Tinned Wild Salmon, Eggs, Sourdough, Roasted Potatoes...</p>
+                </div>
+                <div class="week-day">
+                    <div class="flex space-between align-center"><span class="day-lbl">SAT</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">⚡ MATCH DAY 2 (LEAGUE MATCHES)</p>
+                    <p class="day-entry">Sourdough, Eggs, Wild Sea Bass, Rice, Raw Honey, Zucchini...</p>
+                </div>
+                <div class="week-day" style="border-bottom: none;">
+                    <div class="flex space-between align-center"><span class="day-lbl">SUN</span> <span style="color:var(--text-muted); font-size:10px; font-weight:bold;">UPCOMING</span></div>
+                    <p class="day-entry">🟢 Anti-Rotational Balance Correction & Cuff Restoration</p>
+                    <p class="day-entry">Lamb Mince, Eggs, Bone Broth, Wild Mackerel, Kefir...</p>
+                </div>
+            </div>
+
+            <!-- RACKET: EVENTS TAB -->
+            <div id="tab-events-racket" class="tab-content hidden">
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">User Rule: Events are tagged by Activity Type and Exertion Intensity.</p>
+
+                <!-- EXERTION SLIDER DEMO -->
+                <div style="background: rgba(52,199,89,0.05); border: 1px solid rgba(52,199,89,0.3); padding: 16px; border-radius: 12px; margin-bottom: 32px;">
+                    <div class="flex space-between align-center" style="margin-bottom: 8px;">
+                        <span style="font-weight: 700; color: var(--accent-green);">SAT (Interactive Demo)</span>
+                        <input type="text" class="editable-time" value="15:00-16:45" style="color: var(--accent-green); border-color: rgba(52,199,89,0.3);">
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: 12px;">🎾 League Singles Tournament Play</p>
+                    <div class="flex space-between align-center">
+                        <span style="font-size: 12px; color: var(--text-muted);">Exertion Score: <span id="exertion-val-racket" style="color:#fff; font-weight:bold;">9</span>/10</span>
+                    </div>
+                    <input type="range" id="sat-slider-racket" min="1" max="10" value="9" class="slider" oninput="updateExertion('racket', this.value)">
+                    <p style="font-size: 10px; color: var(--text-muted); margin-top: 12px; font-style: italic;">*Slide below 8 to dynamically strip Friday's carb-load.</p>
+                </div>
+
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">MON</span><input type="text" class="editable-time" value="09:00-17:00"></div><p>💼 Work Block (Gym anchored at 11:00 AM)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">TUE</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>🧊 Contrast Therapy (Hard court foot impact)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">WED</span><input type="text" class="editable-time" value="19:30-21:15"></div><p>🎾 Singles Fixture Kickoff</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">THU</span><input type="text" class="editable-time" value="19:00-20:00"></div><p>🌬️ Hyperbaric Chamber (Swinging shoulder recovery)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">FRI</span><input type="text" class="editable-time" value="18:00-19:00"></div><p>⛪ Lifestyle Block (Mass / Confession)</p></div>
+                <div class="event-row"><div class="flex space-between"><span class="fw-bold">SUN</span><input type="text" class="editable-time" value="10:00-11:30"></div><p>🧘‍♂️ Upper Back Flossing & Down-Regulation Breathing</p></div>
+            </div>
+
+            <!-- RACKET: SHOPPING TAB -->
+            <div id="tab-shopping-racket" class="tab-content hidden">
+                <button class="btn-primary" onclick="alert('Exporting to WhatsApp...')" style="margin-top: 0; margin-bottom: 24px; background: rgba(255,255,255,0.1); color: #fff;">📤 EXPORT PROVISIONS</button>
+                <h2 style="margin-bottom: 16px;">Automated Provisions (Racket Filtered)</h2>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Beef Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Heritage Lamb Mince</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫀 British Beef Liver (Fresh)</span><span class="shop-qty">150 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🍗 Bone-in Chicken Thighs</span><span class="shop-qty">600 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥩 Grass-Fed Ribeye Steak</span><span class="shop-qty">250 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥓 Slow-Cooked Pork Belly</span><span class="shop-qty">300 g</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Seabream / Sea Bass</span><span class="shop-qty">400 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Wild Caught Salmon</span><span class="shop-qty">500 g</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🐟 Tinned Salmon & Mackerel</span><span class="shop-qty">2 Cans</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥚 Pastured Eggs</span><span class="shop-qty">21 Eggs</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥛 Raw Whole Milk</span><span class="shop-qty">1.5 L</span></div>
+                
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥔 Organic Russet Potatoes</span><span id="shop-potatoes-racket" class="shop-qty">1.1 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🌾 White Jasmine Rice</span><span class="shop-qty">1.0 kg</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🥖 Sourdough Bread</span><span class="shop-qty">1 Loaf</span></div>
+                <div class="shop-item" onclick="this.classList.toggle('completed')"><div class="checkbox"></div><span>🫙 Artisanal Sauerkraut</span><span class="shop-qty">2 Jars</span></div>
+            </div>
+
+        </div> <!-- END RACKET WRAPPER -->
+
+        <!-- BOTTOM NAV TABS -->
+        <div class="nav-tabs">
+            <div class="nav-item active" onclick="switchGlobalTab('today')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Today
+            </div>
+            <div class="nav-item" onclick="switchGlobalTab('weekly')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Weekly
+            </div>
+            <div class="nav-item" onclick="switchGlobalTab('events')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                Events
+            </div>
+            <div class="nav-item" onclick="switchGlobalTab('shopping')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 4px;"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                Shopping
+            </div>
+        </div>
+    </div> <!-- END SCREEN MAIN -->
+</div> <!-- END APP CONTAINER -->
+
+<!-- HUD BOTTOM SHEET MODAL -->
+<div id="hud-overlay"></div>
+<div id="hud-sheet">
+    <div class="hud-close" onclick="closeHud()">✕</div>
+    <div id="hud-content"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
